@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %></title>
+  <link rel="stylesheet" href="/stylesheets/game.css">
+  <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+  <script src="https://cdn.bootcss.com/jquery/3.2.1/jquery.min.js"></script>
+</head>
+<body>
+  <div class="lobby-container">
+    <header class="game-header">
+      <h1>🎲 Yatzy Online</h1>
+      <p>经典 Yatzy 骰子游戏 - 在线双人对战</p>
+    </header>
+
+    <div class="stats-container">
+      <div class="stat-item">
+        <span class="stat-label">在线玩家</span>
+        <span class="stat-value" id="onlinePlayersCount">-</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-label">活跃游戏</span>
+        <span class="stat-value" id="activeGamesCount">-</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-label">等待房间</span>
+        <span class="stat-value" id="waitingRoomsCount">-</span>
+      </div>
+    </div>
+
+    <div class="lobby-content">
+      <div class="action-panel">
+        <div class="input-group">
+          <label for="playerName">玩家昵称</label>
+          <input type="text" id="playerName" placeholder="输入你的昵称" maxlength="20" value="玩家">
+        </div>
+
+        <div class="button-group">
+          <button id="createRoomBtn" class="btn btn-primary btn-large">创建新游戏</button>
+        </div>
+
+        <div class="divider">
+          <span>或</span>
+        </div>
+
+        <div class="input-group">
+          <label for="roomCode">房间码</label>
+          <input type="text" id="roomCode" placeholder="输入房间码加入游戏" maxlength="6" style="text-transform: uppercase;">
+        </div>
+
+        <div class="button-group">
+          <button id="joinRoomBtn" class="btn btn-secondary btn-large">加入游戏</button>
+        </div>
+      </div>
+
+      <div class="info-panel">
+        <h3>📖 游戏规则</h3>
+        <div class="rules-content">
+          <h4>基本规则</h4>
+          <ul>
+            <li>每回合有 <strong>5 个骰子</strong>，可投掷 <strong>最多 3 次</strong></li>
+            <li>每次投掷后可选择保留某些骰子</li>
+            <li>完成投掷后选择一个计分类别</li>
+            <li>每个类别只能使用一次</li>
+            <li>填满所有 13 个类别后游戏结束</li>
+          </ul>
+
+          <h4>计分类别</h4>
+          <div class="scoring-categories">
+            <div class="category-group">
+              <strong>上半部分（数字）：</strong>
+              <ul>
+                <li>1点、2点、3点、4点、5点、6点</li>
+                <li>计分：该数字的总和</li>
+                <li>奖励：上半部分≥63分可获得35分奖励</li>
+              </ul>
+            </div>
+            <div class="category-group">
+              <strong>下半部分（组合）：</strong>
+              <ul>
+                <li><strong>三条（Three of a Kind）：</strong>至少3个相同，计所有骰子总和</li>
+                <li><strong>四条（Four of a Kind）：</strong>至少4个相同，计所有骰子总和</li>
+                <li><strong>葫芦（Full House）：</strong>3个+2个相同，得25分</li>
+                <li><strong>小顺子（Small Straight）：</strong>4个连续，得30分</li>
+                <li><strong>大顺子（Large Straight）：</strong>5个连续，得40分</li>
+                <li><strong>Yatzy：</strong>5个相同，得50分</li>
+                <li><strong>机会（Chance）：</strong>任意组合，计所有骰子总和</li>
+              </ul>
+            </div>
+          </div>
+
+          <h4>获胜条件</h4>
+          <p>游戏结束时总分最高的玩家获胜！</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="message-area" id="messageArea"></div>
+  </div>
+
+  <script>
+    window.INITIAL_LOBBY_STATS = <%- JSON.stringify(lobbyStats || {}) %>;
+  </script>
+  <script src="/javascripts/game-lobby.js"></script>
+</body>
+</html>

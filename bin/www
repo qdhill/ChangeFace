@@ -7,6 +7,8 @@
 var app = require('../app');
 var debug = require('debug')('uface:server');
 var http = require('http');
+var { Server } = require('socket.io');
+var { setupSocketHandlers } = require('../game/socketHandler');
 
 /**
  * Get port from environment and store in Express.
@@ -20,6 +22,17 @@ app.set('port', port);
  */
 
 var server = http.createServer(app);
+
+var io = new Server(server, {
+  cors: {
+    origin: '*',
+    methods: ['GET', 'POST']
+  }
+});
+
+var gameManager = setupSocketHandlers(io);
+app.locals.io = io;
+app.locals.gameManager = gameManager;
 
 /**
  * Listen on provided port, on all network interfaces.

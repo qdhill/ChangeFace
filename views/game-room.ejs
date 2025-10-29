@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %></title>
+  <link rel="stylesheet" href="/stylesheets/game.css">
+  <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+  <script src="https://cdn.bootcss.com/jquery/3.2.1/jquery.min.js"></script>
+</head>
+<body>
+  <div class="game-container">
+    <header class="game-header">
+      <a href="/game" class="back-link">← 返回大厅</a>
+      <h1>🎲 Yatzy Online</h1>
+      <div class="room-info">
+        <span class="room-code-label">房间码:</span>
+        <span class="room-code" id="roomCodeDisplay"><%= roomId %></span>
+        <button id="copyRoomCodeBtn" class="btn-icon" title="复制房间码">📋</button>
+      </div>
+    </header>
+
+    <div id="waitingScreen" class="waiting-screen">
+      <div id="joinOverlay" class="join-overlay" style="display: none;">
+        <div class="join-card">
+          <h2>加入房间</h2>
+          <p>请输入昵称加入此房间</p>
+          <div class="input-group">
+            <label for="joinPlayerName">玩家昵称</label>
+            <input type="text" id="joinPlayerName" maxlength="20" placeholder="输入昵称">
+          </div>
+          <button id="joinRoomButton" class="btn btn-primary btn-large">加入房间</button>
+        </div>
+      </div>
+      <div class="waiting-content">
+        <h2>等待玩家加入...</h2>
+        <div class="room-share-info">
+          <p>分享此房间码给好友：</p>
+          <div class="share-code">
+            <span class="code-large"><%= roomId %></span>
+            <button id="copyCodeBtn" class="btn btn-primary">复制房间码</button>
+          </div>
+        </div>
+        
+        <div class="players-list" id="playersWaiting">
+          <h3>已加入的玩家</h3>
+          <div id="playersWaitingList"></div>
+        </div>
+
+        <div class="start-game-area">
+          <button id="startGameBtn" class="btn btn-primary btn-large" disabled>开始游戏</button>
+          <p class="hint">需要 2 名玩家才能开始</p>
+        </div>
+      </div>
+    </div>
+
+    <div id="gameScreen" class="game-screen" style="display: none;">
+      <div class="game-layout">
+        <aside class="players-sidebar">
+          <div class="player-card" id="player1Card">
+            <div class="player-header">
+              <span class="player-name">玩家 1</span>
+              <span class="player-status"></span>
+            </div>
+            <div class="player-score">
+              <div class="score-label">总分</div>
+              <div class="score-value">0</div>
+            </div>
+          </div>
+          <div class="player-card" id="player2Card">
+            <div class="player-header">
+              <span class="player-name">玩家 2</span>
+              <span class="player-status"></span>
+            </div>
+            <div class="player-score">
+              <div class="score-label">总分</div>
+              <div class="score-value">0</div>
+            </div>
+          </div>
+        </aside>
+
+        <main class="game-main">
+          <div class="turn-indicator" id="turnIndicator">
+            <span id="turnText">等待开始...</span>
+          </div>
+
+          <div class="dice-area">
+            <div class="dice-container" id="diceContainer">
+              <div class="dice-item" data-index="0">
+                <div class="dice-face">?</div>
+                <button class="dice-hold-btn">保留</button>
+              </div>
+              <div class="dice-item" data-index="1">
+                <div class="dice-face">?</div>
+                <button class="dice-hold-btn">保留</button>
+              </div>
+              <div class="dice-item" data-index="2">
+                <div class="dice-face">?</div>
+                <button class="dice-hold-btn">保留</button>
+              </div>
+              <div class="dice-item" data-index="3">
+                <div class="dice-face">?</div>
+                <button class="dice-hold-btn">保留</button>
+              </div>
+              <div class="dice-item" data-index="4">
+                <div class="dice-face">?</div>
+                <button class="dice-hold-btn">保留</button>
+              </div>
+            </div>
+
+            <div class="dice-controls">
+              <button id="rollDiceBtn" class="btn btn-primary btn-large" disabled>
+                投掷骰子 <span id="rollsLeftText">(3/3)</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="scorecard-area">
+            <h3>计分表</h3>
+            <table class="scorecard-table" id="scorecardTable">
+              <thead>
+                <tr>
+                  <th>类别</th>
+                  <th id="player1Column">玩家 1</th>
+                  <th id="player2Column">玩家 2</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="section-header">
+                  <td colspan="3"><strong>上半部分</strong></td>
+                </tr>
+                <tr class="score-row" data-category="ones">
+                  <td>1点 (Ones)</td>
+                  <td class="score-cell" data-player="0" data-category="ones">-</td>
+                  <td class="score-cell" data-player="1" data-category="ones">-</td>
+                </tr>
+                <tr class="score-row" data-category="twos">
+                  <td>2点 (Twos)</td>
+                  <td class="score-cell" data-player="0" data-category="twos">-</td>
+                  <td class="score-cell" data-player="1" data-category="twos">-</td>
+                </tr>
+                <tr class="score-row" data-category="threes">
+                  <td>3点 (Threes)</td>
+                  <td class="score-cell" data-player="0" data-category="threes">-</td>
+                  <td class="score-cell" data-player="1" data-category="threes">-</td>
+                </tr>
+                <tr class="score-row" data-category="fours">
+                  <td>4点 (Fours)</td>
+                  <td class="score-cell" data-player="0" data-category="fours">-</td>
+                  <td class="score-cell" data-player="1" data-category="fours">-</td>
+                </tr>
+                <tr class="score-row" data-category="fives">
+                  <td>5点 (Fives)</td>
+                  <td class="score-cell" data-player="0" data-category="fives">-</td>
+                  <td class="score-cell" data-player="1" data-category="fives">-</td>
+                </tr>
+                <tr class="score-row" data-category="sixes">
+                  <td>6点 (Sixes)</td>
+                  <td class="score-cell" data-player="0" data-category="sixes">-</td>
+                  <td class="score-cell" data-player="1" data-category="sixes">-</td>
+                </tr>
+                <tr class="bonus-row">
+                  <td>奖励 (≥63得35分)</td>
+                  <td class="bonus-cell" data-player="0">0</td>
+                  <td class="bonus-cell" data-player="1">0</td>
+                </tr>
+                <tr class="section-header">
+                  <td colspan="3"><strong>下半部分</strong></td>
+                </tr>
+                <tr class="score-row" data-category="threeOfKind">
+                  <td>三条 (Three of a Kind)</td>
+                  <td class="score-cell" data-player="0" data-category="threeOfKind">-</td>
+                  <td class="score-cell" data-player="1" data-category="threeOfKind">-</td>
+                </tr>
+                <tr class="score-row" data-category="fourOfKind">
+                  <td>四条 (Four of a Kind)</td>
+                  <td class="score-cell" data-player="0" data-category="fourOfKind">-</td>
+                  <td class="score-cell" data-player="1" data-category="fourOfKind">-</td>
+                </tr>
+                <tr class="score-row" data-category="fullHouse">
+                  <td>葫芦 (Full House)</td>
+                  <td class="score-cell" data-player="0" data-category="fullHouse">-</td>
+                  <td class="score-cell" data-player="1" data-category="fullHouse">-</td>
+                </tr>
+                <tr class="score-row" data-category="smallStraight">
+                  <td>小顺子 (Small Straight)</td>
+                  <td class="score-cell" data-player="0" data-category="smallStraight">-</td>
+                  <td class="score-cell" data-player="1" data-category="smallStraight">-</td>
+                </tr>
+                <tr class="score-row" data-category="largeStraight">
+                  <td>大顺子 (Large Straight)</td>
+                  <td class="score-cell" data-player="0" data-category="largeStraight">-</td>
+                  <td class="score-cell" data-player="1" data-category="largeStraight">-</td>
+                </tr>
+                <tr class="score-row" data-category="yatzy">
+                  <td>Yatzy (5个相同)</td>
+                  <td class="score-cell" data-player="0" data-category="yatzy">-</td>
+                  <td class="score-cell" data-player="1" data-category="yatzy">-</td>
+                </tr>
+                <tr class="score-row" data-category="chance">
+                  <td>机会 (Chance)</td>
+                  <td class="score-cell" data-player="0" data-category="chance">-</td>
+                  <td class="score-cell" data-player="1" data-category="chance">-</td>
+                </tr>
+                <tr class="total-row">
+                  <td><strong>总分</strong></td>
+                  <td class="total-cell" data-player="0"><strong>0</strong></td>
+                  <td class="total-cell" data-player="1"><strong>0</strong></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <div id="resultsScreen" class="results-screen" style="display: none;">
+      <div class="results-content">
+        <h2 id="resultsTitle">游戏结束</h2>
+        <div class="results-details" id="resultsDetails">
+          <div class="final-scores" id="finalScores"></div>
+        </div>
+        <div class="results-actions">
+          <button id="newGameBtn" class="btn btn-primary btn-large">再来一局</button>
+          <button id="backToLobbyBtn" class="btn btn-secondary btn-large">返回大厅</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="message-area" id="messageArea"></div>
+  </div>
+
+  <script>
+    window.ROOM_ID = '<%= roomId %>';
+    window.INITIAL_ROOM = <%- roomSnapshot ? JSON.stringify(roomSnapshot) : 'null' %>;
+    window.INITIAL_GAME = <%- gameSnapshot ? JSON.stringify(gameSnapshot) : 'null' %>;
+  </script>
+  <script src="/javascripts/game-room.js"></script>
+</body>
+</html>
