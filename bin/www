@@ -7,6 +7,7 @@
 var app = require('../app');
 var debug = require('debug')('uface:server');
 var http = require('http');
+var socketIO = require('socket.io');
 
 /**
  * Get port from environment and store in Express.
@@ -20,6 +21,46 @@ app.set('port', port);
  */
 
 var server = http.createServer(app);
+
+/**
+ * Setup Socket.io
+ */
+
+var io = socketIO(server, {
+  cors: {
+    origin: "*",
+    methods: ["GET", "POST"]
+  }
+});
+
+io.on('connection', function(socket) {
+  debug('Socket connected: ' + socket.id);
+
+  socket.on('join_game', function(data) {
+    socket.join('game_room_' + data.roomId);
+    io.to('game_room_' + data.roomId).emit('player_joined', {
+      playerId: socket.id,
+      playerName: data.playerName
+    });
+    debug('Player joined room: ' + data.roomId);
+  });
+
+  socket.on('game_move', function(data) {
+    socket.broadcast.emit('move_update', {
+      playerId: socket.id,
+      move: data.move
+    });
+  });
+
+  socket.on('disconnect', function() {
+    debug('Socket disconnected: ' + socket.id);
+    socket.broadcast.emit('player_left', {
+      playerId: socket.id
+    });
+  });
+});
+
+app.set('io', io);
 
 /**
  * Listen on provided port, on all network interfaces.

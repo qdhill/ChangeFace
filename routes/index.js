@@ -11,10 +11,9 @@ router.post('/', function(req, res, next) {
 });
 var AipFace = require("baidu-aip-sdk").face;
 
-var APP_ID = "10260259";
-var API_KEY = "I77GWZh2MXxDqikIgitKlXHK";
-var SECRET_KEY = "PinNFfI9KKISUD37AzLf1MEelDg3IyVH";
-//这三个key记得替换为你申请的appid 
+var APP_ID = process.env.BAIDU_APP_ID || "10260259";
+var API_KEY = process.env.BAIDU_API_KEY || "I77GWZh2MXxDqikIgitKlXHK";
+var SECRET_KEY = process.env.BAIDU_SECRET_KEY || "PinNFfI9KKISUD37AzLf1MEelDg3IyVH";
 var client = new AipFace(APP_ID, API_KEY, SECRET_KEY);
 
 var multiparty = require('multiparty');
