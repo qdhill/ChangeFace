@@ -1,9 +1,15 @@
 var express = require('express');
 var router = express.Router();
+const { isAuthenticated } = require('../middleware/auth');
 
 /* GET home page. */
-router.get('/', function(req, res, next) {
-    res.render('index', { title: 'Express' });
+router.get('/', isAuthenticated, function(req, res, next) {
+    res.render('index', { 
+        title: 'UFace - Face Detection App',
+        user: req.session.user,
+        success: req.query.success,
+        error: req.query.error
+    });
 });
 // 添加的post
 router.post('/', function(req, res, next) {

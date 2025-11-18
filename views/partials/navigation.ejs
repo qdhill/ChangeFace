@@ -1,0 +1,37 @@
+<nav style="background-color: #333; padding: 10px; margin-bottom: 20px;">
+    <div style="max-width: 1200px; margin: 0 auto;">
+        <ul style="list-style: none; margin: 0; padding: 0; display: flex; align-items: center;">
+            <li style="margin-right: 20px;">
+                <a href="/" style="color: white; text-decoration: none; font-weight: bold;">UFace</a>
+            </li>
+            
+            <% if (user) { %>
+                <li style="margin-right: 15px;">
+                    <a href="/" style="color: white; text-decoration: none;">Face Detection</a>
+                </li>
+                
+                <% if (user.role === 'admin') { %>
+                    <li style="margin-right: 15px;">
+                        <a href="/users" style="color: white; text-decoration: none;">User Management</a>
+                    </li>
+                <% } %>
+                
+                <% if (user.role === 'admin' || user.role === 'sales') { %>
+                    <li style="margin-right: 15px;">
+                        <a href="/reports" style="color: white; text-decoration: none;">Reports</a>
+                    </li>
+                <% } %>
+                
+                <li style="margin-left: auto; display: flex; align-items: center;">
+                    <span style="color: white; margin-right: 15px;">
+                        Welcome, <%= user.username %> 
+                        <span style="background-color: #555; padding: 2px 6px; border-radius: 3px; font-size: 12px;">
+                            <%= user.role %>
+                        </span>
+                    </span>
+                    <a href="/auth/logout" style="color: white; text-decoration: none;">Logout</a>
+                </li>
+            <% } %>
+        </ul>
+    </div>
+</nav>
