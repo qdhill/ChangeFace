@@ -1,0 +1,45 @@
+[
+  {
+    "id": "1",
+    "customerId": "1",
+    "type": "meeting",
+    "date": "2024-03-20T14:00:00.000Z",
+    "duration": "60",
+    "outcome": "positive",
+    "notes": "Discussed Q2 requirements and pricing options. Client expressed interest in premium package.",
+    "createdAt": "2024-03-20T15:30:00.000Z",
+    "updatedAt": "2024-03-20T15:30:00.000Z"
+  },
+  {
+    "id": "2",
+    "customerId": "1",
+    "type": "email",
+    "date": "2024-03-15T10:30:00.000Z",
+    "outcome": "neutral",
+    "notes": "Sent follow-up email regarding contract renewal timeline",
+    "createdAt": "2024-03-15T10:30:00.000Z",
+    "updatedAt": "2024-03-15T10:30:00.000Z"
+  },
+  {
+    "id": "3",
+    "customerId": "2",
+    "type": "call",
+    "date": "2024-03-18T11:00:00.000Z",
+    "duration": "30",
+    "outcome": "positive",
+    "notes": "Onboarding call - walked through platform features and setup process",
+    "createdAt": "2024-03-18T11:45:00.000Z",
+    "updatedAt": "2024-03-18T11:45:00.000Z"
+  },
+  {
+    "id": "4",
+    "customerId": "3",
+    "type": "meeting",
+    "date": "2024-03-10T15:00:00.000Z",
+    "duration": "45",
+    "outcome": "neutral",
+    "notes": "Initial discovery meeting. Identified key pain points and requirements.",
+    "createdAt": "2024-03-10T16:00:00.000Z",
+    "updatedAt": "2024-03-10T16:00:00.000Z"
+  }
+]

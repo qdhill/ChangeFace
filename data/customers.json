@@ -1,0 +1,41 @@
+[
+  {
+    "id": "1",
+    "name": "Acme Corporation",
+    "email": "contact@acme.com",
+    "phone": "+1-555-0100",
+    "company": "Acme Corporation",
+    "status": "active",
+    "source": "website",
+    "tags": ["enterprise", "technology"],
+    "notes": "Key client interested in annual contract renewal",
+    "createdAt": "2024-01-15T10:30:00.000Z",
+    "updatedAt": "2024-01-15T10:30:00.000Z"
+  },
+  {
+    "id": "2",
+    "name": "TechStart Inc",
+    "email": "hello@techstart.io",
+    "phone": "+1-555-0200",
+    "company": "TechStart Inc",
+    "status": "active",
+    "source": "referral",
+    "tags": ["startup", "saas"],
+    "notes": "Growing startup, potential for expansion",
+    "createdAt": "2024-02-10T14:20:00.000Z",
+    "updatedAt": "2024-02-10T14:20:00.000Z"
+  },
+  {
+    "id": "3",
+    "name": "Global Solutions Ltd",
+    "email": "info@globalsolutions.com",
+    "phone": "+1-555-0300",
+    "company": "Global Solutions Ltd",
+    "status": "prospect",
+    "source": "cold_call",
+    "tags": ["consulting", "international"],
+    "notes": "Initial contact made, awaiting proposal response",
+    "createdAt": "2024-03-05T09:15:00.000Z",
+    "updatedAt": "2024-03-05T09:15:00.000Z"
+  }
+]

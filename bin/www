@@ -5,7 +5,7 @@
  */
 
 var app = require('../app');
-var debug = require('debug')('uface:server');
+var debug = require('debug')('yhz-crm:server');
 var http = require('http');
 
 /**

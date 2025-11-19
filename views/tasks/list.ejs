@@ -1,0 +1,63 @@
+<%- include('../partials/header') %>
+<%- include('../partials/sidebar') %>
+
+<main role="main" class="col-md-10 ml-sm-auto px-4">
+  <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+    <h1 class="h2">Tasks</h1>
+    <div class="btn-toolbar mb-2 mb-md-0">
+      <a href="/tasks/new" class="btn btn-primary">
+        <i class="bi bi-plus-circle"></i> New Task
+      </a>
+    </div>
+  </div>
+
+  <%- include('../partials/alerts') %>
+
+  <div class="table-responsive">
+    <table class="table table-striped table-hover">
+      <thead>
+        <tr>
+          <th>Title</th>
+          <th>Customer</th>
+          <th>Due Date</th>
+          <th>Priority</th>
+          <th>Status</th>
+          <th>Assigned To</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% if (tasks.length > 0) { %>
+          <% tasks.forEach(task => { %>
+            <tr>
+              <td><a href="/tasks/<%= task.id %>"><%= task.title %></a></td>
+              <td><%= task.customerName %></td>
+              <td><%= new Date(task.dueDate).toLocaleDateString() %></td>
+              <td>
+                <span class="badge bg-<%= task.priority === 'high' ? 'danger' : task.priority === 'medium' ? 'warning' : 'secondary' %>">
+                  <%= task.priority %>
+                </span>
+              </td>
+              <td>
+                <span class="badge bg-<%= task.status === 'completed' ? 'success' : 'warning' %>">
+                  <%= task.status %>
+                </span>
+              </td>
+              <td><%= task.assignedTo %></td>
+              <td>
+                <a href="/tasks/<%= task.id %>" class="btn btn-sm btn-info">View</a>
+                <a href="/tasks/<%= task.id %>/edit" class="btn btn-sm btn-warning">Edit</a>
+              </td>
+            </tr>
+          <% }) %>
+        <% } else { %>
+          <tr>
+            <td colspan="7" class="text-center">No tasks found</td>
+          </tr>
+        <% } %>
+      </tbody>
+    </table>
+  </div>
+</main>
+
+<%- include('../partials/footer') %>

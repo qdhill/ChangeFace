@@ -1,259 +1,344 @@
-## 人民日报军装照换脸demo
-首先感谢原文作者，参照原文作者的思路，一步步完成了这个demo，很有趣。
-原文地址：
-[刷爆朋友圈的穿上军装背后的AI技术及简单实现][1]
+# YHZ-CRM - Customer Relationship Management System
 
+A modern, lightweight CRM application built with Node.js, Express, and EJS templates. Manage customers, interactions, tasks, and team members with a clean, intuitive interface.
 
-> 使用技术
+## Features
 
- 1. 百度人脸识别
- 2. jQuery
- 3. Nodejs+express
+- **Customer Management**: Track customer information, status, source, and communication history
+- **Interaction Tracking**: Log calls, meetings, emails, and other customer interactions
+- **Task Management**: Create and assign tasks with priorities and due dates
+- **User Management**: Manage team members with roles and departments
+- **Dashboard**: View key metrics and recent activity at a glance
+- **Flash Messaging**: User-friendly success and error notifications
+- **JSON Data Persistence**: File-based storage with locking and validation
 
+## Technology Stack
 
-> 步骤
+- **Backend**: Node.js, Express 4.x
+- **View Engine**: EJS (Embedded JavaScript Templates)
+- **Frontend**: Bootstrap 5, jQuery 3.x
+- **Data Storage**: JSON files with proper-lockfile for concurrency control
+- **Session Management**: express-session with connect-flash
+- **Code Quality**: ESLint, Prettier
 
- - 先准备Node环境。
+## Prerequisites
 
+- Node.js >= 14.0.0
+- npm (Node Package Manager)
 
- 全局安装express框架，然后使用express命令，初始化一个项目目录；
- express -e  projectName
- ![enter description here][2]
+## Installation
 
+1. Clone the repository:
+   ```bash
+   git clone <repository-url>
+   cd yhz-crm
+   ```
 
-  [1]: https://www.youyong.top/article/11597fcc6b4ee?yyfr=sf
-  [2]: ./images/2017-10-23_162245.jpg "2017-10-23_162245.jpg"
-  
- 
- - 调通前后端
- 找到 views/index.ejs 文件，添加
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
 
-``` vbscript-html
-<script src=“https://cdn.bootcss.com/jquery/3.2.1/jquery.min.js"></script>
+3. The application will create data files automatically on first run.
+
+## Usage
+
+### Development Mode (with auto-reload)
+
+```bash
+npm run dev
 ```
-找到routes/index.js文件，添加
 
-``` javascript
-router.post('/', function(req, res, next) {
-  res.send('UFace post ok')
+### Production Mode
+
+```bash
+npm start
+```
+
+The application will be available at `http://localhost:3000`
+
+## NPM Scripts
+
+- `npm start` - Start the production server
+- `npm run dev` - Start the development server with nodemon (auto-reload)
+- `npm run lint` - Run ESLint to check code quality
+- `npm run lint:fix` - Automatically fix ESLint issues
+- `npm run format` - Format code with Prettier
+
+## Project Structure
+
+```
+yhz-crm/
+├── app.js                  # Express application setup
+├── bin/
+│   └── www                 # Server startup script
+├── controllers/            # Request handlers
+│   ├── indexController.js
+│   ├── customersController.js
+│   ├── interactionsController.js
+│   ├── tasksController.js
+│   └── usersController.js
+├── routes/                 # Route definitions
+│   ├── index.js
+│   ├── customers.js
+│   ├── interactions.js
+│   ├── tasks.js
+│   └── users.js
+├── services/               # Business logic layer
+│   └── dataService.js     # JSON data persistence
+├── middlewares/            # Custom middleware
+├── views/                  # EJS templates
+│   ├── partials/          # Reusable components
+│   │   ├── header.ejs
+│   │   ├── sidebar.ejs
+│   │   ├── footer.ejs
+│   │   └── alerts.ejs
+│   ├── customers/
+│   ├── interactions/
+│   ├── tasks/
+│   ├── users/
+│   ├── index.ejs          # Dashboard
+│   └── error.ejs
+├── public/                 # Static assets
+│   ├── stylesheets/
+│   │   └── style.css
+│   └── javascripts/
+│       └── main.js
+├── data/                   # JSON data files
+│   ├── customers.json
+│   ├── interactions.json
+│   ├── tasks.json
+│   └── users.json
+├── package.json
+├── .eslintrc.json
+├── .prettierrc.json
+└── README.md
+```
+
+## Data Model
+
+### Customers
+
+```json
+{
+  "id": "1",
+  "name": "Customer Name",
+  "email": "email@example.com",
+  "phone": "+1-555-0100",
+  "company": "Company Name",
+  "status": "active|prospect|inactive",
+  "source": "website|referral|cold_call|event|other",
+  "tags": ["tag1", "tag2"],
+  "notes": "Additional notes",
+  "createdAt": "2024-01-01T00:00:00.000Z",
+  "updatedAt": "2024-01-01T00:00:00.000Z"
+}
+```
+
+### Interactions
+
+```json
+{
+  "id": "1",
+  "customerId": "1",
+  "type": "call|email|meeting|other",
+  "date": "2024-01-01T00:00:00.000Z",
+  "duration": "30",
+  "outcome": "positive|neutral|negative",
+  "notes": "Interaction notes",
+  "createdAt": "2024-01-01T00:00:00.000Z",
+  "updatedAt": "2024-01-01T00:00:00.000Z"
+}
+```
+
+### Tasks
+
+```json
+{
+  "id": "1",
+  "title": "Task title",
+  "customerId": "1",
+  "dueDate": "2024-12-31T00:00:00.000Z",
+  "status": "pending|in_progress|completed",
+  "priority": "low|medium|high",
+  "assignedTo": "Team Member",
+  "description": "Task description",
+  "createdAt": "2024-01-01T00:00:00.000Z",
+  "updatedAt": "2024-01-01T00:00:00.000Z"
+}
+```
+
+### Users
+
+```json
+{
+  "id": "1",
+  "name": "User Name",
+  "email": "user@example.com",
+  "role": "admin|sales|support|user",
+  "phone": "+1-555-0100",
+  "department": "Sales",
+  "createdAt": "2024-01-01T00:00:00.000Z",
+  "updatedAt": "2024-01-01T00:00:00.000Z"
+}
+```
+
+## Data Service API
+
+The `dataService` module provides CRUD operations for all data types:
+
+```javascript
+const dataService = require('./services/dataService');
+
+// Read all records
+const customers = await dataService.getAll('customers');
+
+// Read by ID
+const customer = await dataService.getById('customers', '1');
+
+// Create
+const newCustomer = await dataService.create('customers', {
+  name: 'John Doe',
+  email: 'john@example.com',
+  // ... other fields
 });
-```
-终端输入
 
-``` puppet
-node bin/www
-```
-浏览器访问localhost:3000
-打开开发者工具，在console里调试接口，输入：
-
-``` javascript
-$.post("/", function(data) {
-  console.log(data);
+// Update
+const updated = await dataService.update('customers', '1', {
+  name: 'Jane Doe',
 });
-```
-看到控制台打印出：
 
-``` stata
-UFace post ok
-```
-这就证明，咱们把前后端调通了。
-
- - 百度人脸识别api
-
-
- 在官方网站下载node SDK压缩包。
-
-将下载的 api-node-sdk-version.zip 解压后，复制到工程文件夹中
-进入目录，运行 npm install 安装 sdk 依赖库。
-
-在百度AI中申请好APPID；
-
-继续到routes/index.js文件中，加入
-
-``` kotlin
-var AipFace = require("baidu-ai").face;
-
-var APP_ID = "994xxx7";
-var API_KEY = "WqiVssssssxxvpC7xkAcK96Sf";
-var SECRET_KEY = "4exxxxxHGOzy2bZThCyEM0h1";
- //这三个key记得替换为你申请的appid 
-
-var client = new AipFace(APP_ID, API_KEY, SECRET_KEY);
-```
-上传本地的一张图片，调试下百度AI接口
-
-``` nimrod
-var fs = require('fs');
-var image = fs.readFileSync('assets/face/face.jpg');
-var base64Img = new Buffer(image).toString('base64');
-
-client.detect(base64Img).then(function(result) {  
-     console.log(JSON.stringify(result)); 
-});
-```
-找到 views/index.ejs 文件，添加
-
-``` vbscript-html
-<script>
-        function uploadImg() {
-            var formData = new FormData();
-            // $('')[0]表示jq对象变成dom对象
-            formData.append("file", $("#upload")[0].files[0]);
-            console.log($('#upload')[0].files)
-            $.ajax({
-                type: 'POST',
-                url: '/file/uploading',
-                data: formData,
-                processData: false,
-                contentType: false,
-                success: function(res) {
-                    var json = JSON.parse(res);
-                    console.log(json);
-                    createFace(json);
-                    //从后端获取到人脸检测到结果后，调用createFace函数，进行图片合成  
-                }
-            });
-        };
-
-        function createFace(json) {
-            var jzimg = $('#jz')[0];
-            console.log(jzimg)
-            var img = $('#target')[0];
-            var canvas = $('#canvas')[0];
-            var ctx = canvas.getContext('2d');
-
-            var sx = json.result[0].location.left,
-                sy = json.result[0].location.top,
-                swidth = json.result[0].location.width,
-                sheight = json.result[0].location.height;
-            ctx.drawImage(img, sx, sy, swidth, sheight, 195, 65, 67, 60);
-            ctx.globalCompositeOperation = 'source-over';
-            ctx.drawImage(jzimg, 0, 0);
-
-            //globalCompositeOperation = 'source-over';  这个是用来把抠出来到人脸，合成到军装里到关键设置，可以合成任意到图片，并保留图片到透明信息哦。
-            // 相当于ps里的图层叠加概念
-
-        };
-    </script>
+// Delete
+await dataService.remove('customers', '1');
 ```
 
-后端获取前端提交的图片，并通过百度AI接口调取识别结果；
+## Features Overview
 
-找到routes/index.js文件，添加
+### Dashboard
+- Quick statistics (customers, interactions, tasks, users)
+- Recent interactions list
+- Upcoming tasks overview
 
-``` javascript
-var multiparty = require('multiparty');
-var util = require('util');
-var fs = require('fs');
+### Customer Management
+- Full CRUD operations
+- Customer detail view with related interactions and tasks
+- Status tracking (prospect, active, inactive)
+- Source tracking
+- Tagging system
 
-router.post('/file/uploading', function(req, res, next) {
+### Interaction Tracking
+- Log different types of interactions (calls, emails, meetings)
+- Track outcomes and duration
+- Link to specific customers
+- Detailed notes
 
-    var form = new multiparty.Form({
-        uploadDir: './public/files/'
-    });
+### Task Management
+- Create tasks with due dates
+- Priority levels (low, medium, high)
+- Status tracking (pending, in progress, completed)
+- Assignment to team members
+- Customer association
 
-    form.parse(req, function(err, fields, files) {
-        var filesTmp = JSON.stringify(files, null, 2);
+### User Management
+- Team member profiles
+- Role-based organization (admin, sales, support)
+- Department tracking
 
-        if (err) {
-            console.log('parse error: ' + err);
-        } else {
-            console.log('parse files: ' + filesTmp);
+## Session & Flash Messages
 
-            var inputFile = files.file[0];
-            var uploadedPath = inputFile.path;
+The application uses express-session for session management and connect-flash for user notifications:
 
-            var image = fs.readFileSync(uploadedPath);
-            var base64Img = new Buffer(image).toString('base64');
+- Success messages (green alerts)
+- Error messages (red alerts)
+- Auto-dismiss after 5 seconds
 
-            client.detect(base64Img).then(function(result) {
-                res.send(JSON.stringify(result));
-            });
+## Data Persistence
 
-        };
+Data is stored in JSON files in the `data/` directory. The system includes:
 
-    });
+- **File Locking**: Prevents concurrent write conflicts using proper-lockfile
+- **Schema Validation**: Ensures data integrity with required field checks
+- **Auto-incrementing IDs**: Automatic ID generation for new records
+- **Timestamps**: Automatic createdAt and updatedAt timestamps
 
-});
+## Security Considerations
+
+⚠️ **Important**: This is a demonstration application. For production use, implement:
+
+- User authentication and authorization
+- Password hashing (bcrypt)
+- CSRF protection
+- Input validation and sanitization
+- Rate limiting
+- HTTPS/SSL
+- Environment-based configuration
+- Database instead of JSON files
+- Proper session secret management
+
+## Development
+
+### Code Style
+
+The project uses ESLint and Prettier for code quality and formatting:
+
+```bash
+# Check for issues
+npm run lint
+
+# Auto-fix issues
+npm run lint:fix
+
+# Format code
+npm run format
 ```
 
-index.ejs文件
+### Adding New Features
 
-``` vbscript-html
-<!DOCTYPE html>
-<html>
+1. Create route in `routes/`
+2. Create controller in `controllers/`
+3. Add business logic to `services/` if needed
+4. Create EJS views in `views/`
+5. Update navigation in `views/partials/header.ejs` if needed
 
-<head>
-    <title>
-        <%= title %>
-    </title>
-    <link rel='stylesheet' href='/stylesheets/style.css' />
-    <script src="https://cdn.bootcss.com/jquery/3.2.1/jquery.min.js"></script>
-</head>
+## Troubleshooting
 
-<body>
-    <h1>
-        <%= title %>
-    </h1>
-    <p>Welcome to
-        <%= title %>
-    </p>
-    <form id="uface">
-        <input type="file" name="files" id="upload">
-        <button type="button" onClick="uploadImg()">submit</button>
-    </form>
-    <div class="outer">
-        <img id="jz" src="/images/jz.png" style="display: none;">
-        <img id="target" src="/images/1.jpg" style="display: none;">
-        <canvas id="canvas" width="384" height="284"></canvas>
-    </div>
-    <script>
-        function uploadImg() {
-            var formData = new FormData();
-            // $('')[0]表示jq对象变成dom对象
-            formData.append("file", $("#upload")[0].files[0]);
-            console.log($('#upload')[0].files)
-            $.ajax({
-                type: 'POST',
-                url: '/file/uploading',
-                data: formData,
-                processData: false,
-                contentType: false,
-                success: function(res) {
-                    var json = JSON.parse(res);
-                    console.log(json);
-                    createFace(json);
-                    //从后端获取到人脸检测到结果后，调用createFace函数，进行图片合成  
-                }
-            });
-        };
+### Port Already in Use
 
-        function createFace(json) {
-            var jzimg = $('#jz')[0];
-            console.log(jzimg)
-            var img = $('#target')[0];
-            var canvas = $('#canvas')[0];
-            var ctx = canvas.getContext('2d');
+If port 3000 is already in use, you can change it in `bin/www`:
 
-            var sx = json.result[0].location.left,
-                sy = json.result[0].location.top,
-                swidth = json.result[0].location.width,
-                sheight = json.result[0].location.height;
-            ctx.drawImage(img, sx, sy, swidth, sheight, 195, 65, 67, 60);
-            ctx.globalCompositeOperation = 'source-over';
-            ctx.drawImage(jzimg, 0, 0);
-
-            //globalCompositeOperation = 'source-over';  这个是用来把抠出来到人脸，合成到军装里到关键设置，可以合成任意到图片，并保留图片到透明信息哦。
-            // 相当于ps里的图层叠加概念
-
-        };
-    </script>
-</body>
-
-</html>
+```javascript
+var port = normalizePort(process.env.PORT || '3000');
 ```
-这里需要写好结构，表单用来上传文件用，而下边的div是用来放空白的军装照和目标img，以及canvas；
-其中有一点，个人没有做好。正常来说，id为target的那个img的src应该是获取上传文件存在的位置，但是由于我暂时无法获取到，就直接写死了。
-需要想个办法去获取一下。
 
+### Data File Corruption
 
+If a data file becomes corrupted, you can delete it and restart the application. It will be recreated with the seed data. Backup important data files regularly.
+
+### Module Not Found
+
+Ensure all dependencies are installed:
+
+```bash
+rm -rf node_modules package-lock.json
+npm install
+```
+
+## License
+
+This project is licensed under the MIT License.
+
+## Contributing
+
+1. Fork the repository
+2. Create a feature branch (`git checkout -b feature/amazing-feature`)
+3. Commit your changes (`git commit -m 'Add some amazing feature'`)
+4. Push to the branch (`git push origin feature/amazing-feature`)
+5. Open a Pull Request
+
+## Support
+
+For issues, questions, or contributions, please open an issue on the GitHub repository.
+
+---
+
+Built with ❤️ using Node.js and Express

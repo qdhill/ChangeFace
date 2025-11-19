@@ -1,0 +1,76 @@
+<%- include('../partials/header') %>
+<%- include('../partials/sidebar') %>
+
+<main role="main" class="col-md-10 ml-sm-auto px-4">
+  <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+    <h1 class="h2"><%= customer ? 'Edit Customer' : 'New Customer' %></h1>
+  </div>
+
+  <%- include('../partials/alerts') %>
+
+  <div class="row">
+    <div class="col-md-8">
+      <form action="<%= customer ? `/customers/${customer.id}/edit` : '/customers' %>" method="POST">
+        <div class="mb-3">
+          <label for="name" class="form-label">Name *</label>
+          <input type="text" class="form-control" id="name" name="name" value="<%= customer ? customer.name : '' %>" required>
+        </div>
+
+        <div class="mb-3">
+          <label for="company" class="form-label">Company *</label>
+          <input type="text" class="form-control" id="company" name="company" value="<%= customer ? customer.company : '' %>" required>
+        </div>
+
+        <div class="mb-3">
+          <label for="email" class="form-label">Email *</label>
+          <input type="email" class="form-control" id="email" name="email" value="<%= customer ? customer.email : '' %>" required>
+        </div>
+
+        <div class="mb-3">
+          <label for="phone" class="form-label">Phone *</label>
+          <input type="tel" class="form-control" id="phone" name="phone" value="<%= customer ? customer.phone : '' %>" required>
+        </div>
+
+        <div class="mb-3">
+          <label for="status" class="form-label">Status</label>
+          <select class="form-control" id="status" name="status">
+            <option value="prospect" <%= customer && customer.status === 'prospect' ? 'selected' : '' %>>Prospect</option>
+            <option value="active" <%= customer && customer.status === 'active' ? 'selected' : '' %>>Active</option>
+            <option value="inactive" <%= customer && customer.status === 'inactive' ? 'selected' : '' %>>Inactive</option>
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label for="source" class="form-label">Source</label>
+          <select class="form-control" id="source" name="source">
+            <option value="">Select source</option>
+            <option value="website" <%= customer && customer.source === 'website' ? 'selected' : '' %>>Website</option>
+            <option value="referral" <%= customer && customer.source === 'referral' ? 'selected' : '' %>>Referral</option>
+            <option value="cold_call" <%= customer && customer.source === 'cold_call' ? 'selected' : '' %>>Cold Call</option>
+            <option value="event" <%= customer && customer.source === 'event' ? 'selected' : '' %>>Event</option>
+            <option value="other" <%= customer && customer.source === 'other' ? 'selected' : '' %>>Other</option>
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label for="tags" class="form-label">Tags (comma-separated)</label>
+          <input type="text" class="form-control" id="tags" name="tags" value="<%= customer && customer.tags ? customer.tags.join(', ') : '' %>">
+        </div>
+
+        <div class="mb-3">
+          <label for="notes" class="form-label">Notes</label>
+          <textarea class="form-control" id="notes" name="notes" rows="4"><%= customer ? customer.notes : '' %></textarea>
+        </div>
+
+        <div class="mb-3">
+          <button type="submit" class="btn btn-primary">
+            <i class="bi bi-check-circle"></i> <%= customer ? 'Update' : 'Create' %> Customer
+          </button>
+          <a href="<%= customer ? `/customers/${customer.id}` : '/customers' %>" class="btn btn-secondary">Cancel</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</main>
+
+<%- include('../partials/footer') %>
