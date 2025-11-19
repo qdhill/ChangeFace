@@ -1,0 +1,76 @@
+<%- include('../partials/header') %>
+<%- include('../partials/sidebar') %>
+
+<main role="main" class="col-md-10 ml-sm-auto px-4">
+  <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+    <h1 class="h2"><%= task ? 'Edit Task' : 'New Task' %></h1>
+  </div>
+
+  <%- include('../partials/alerts') %>
+
+  <div class="row">
+    <div class="col-md-8">
+      <form action="<%= task ? `/tasks/${task.id}/edit` : '/tasks' %>" method="POST">
+        <div class="mb-3">
+          <label for="title" class="form-label">Title *</label>
+          <input type="text" class="form-control" id="title" name="title" value="<%= task ? task.title : '' %>" required>
+        </div>
+
+        <div class="mb-3">
+          <label for="customerId" class="form-label">Customer *</label>
+          <select class="form-control" id="customerId" name="customerId" required>
+            <option value="">Select a customer</option>
+            <% customers.forEach(customer => { %>
+              <option value="<%= customer.id %>" <%= task && task.customerId === customer.id ? 'selected' : '' %>>
+                <%= customer.name %>
+              </option>
+            <% }) %>
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label for="dueDate" class="form-label">Due Date *</label>
+          <input type="datetime-local" class="form-control" id="dueDate" name="dueDate" 
+                 value="<%= task ? new Date(task.dueDate).toISOString().slice(0, 16) : '' %>" required>
+        </div>
+
+        <div class="mb-3">
+          <label for="status" class="form-label">Status *</label>
+          <select class="form-control" id="status" name="status" required>
+            <option value="pending" <%= task && task.status === 'pending' ? 'selected' : '' %>>Pending</option>
+            <option value="in_progress" <%= task && task.status === 'in_progress' ? 'selected' : '' %>>In Progress</option>
+            <option value="completed" <%= task && task.status === 'completed' ? 'selected' : '' %>>Completed</option>
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label for="priority" class="form-label">Priority *</label>
+          <select class="form-control" id="priority" name="priority" required>
+            <option value="low" <%= task && task.priority === 'low' ? 'selected' : '' %>>Low</option>
+            <option value="medium" <%= task && task.priority === 'medium' ? 'selected' : '' %>>Medium</option>
+            <option value="high" <%= task && task.priority === 'high' ? 'selected' : '' %>>High</option>
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label for="assignedTo" class="form-label">Assigned To</label>
+          <input type="text" class="form-control" id="assignedTo" name="assignedTo" value="<%= task ? task.assignedTo : '' %>">
+        </div>
+
+        <div class="mb-3">
+          <label for="description" class="form-label">Description</label>
+          <textarea class="form-control" id="description" name="description" rows="4"><%= task ? task.description : '' %></textarea>
+        </div>
+
+        <div class="mb-3">
+          <button type="submit" class="btn btn-primary">
+            <i class="bi bi-check-circle"></i> <%= task ? 'Update' : 'Create' %> Task
+          </button>
+          <a href="/tasks" class="btn btn-secondary">Cancel</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</main>
+
+<%- include('../partials/footer') %>

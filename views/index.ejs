@@ -1,71 +1,94 @@
-<!DOCTYPE html>
-<html>
+<%- include('partials/header') %>
+<%- include('partials/sidebar') %>
 
-<head>
-    <title>
-        <%= title %>
-    </title>
-    <link rel='stylesheet' href='/stylesheets/style.css' />
-    <script src="https://cdn.bootcss.com/jquery/3.2.1/jquery.min.js"></script>
-</head>
+<main role="main" class="col-md-10 ml-sm-auto px-4">
+  <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+    <h1 class="h2">Dashboard</h1>
+  </div>
 
-<body>
-    <h1>
-        <%= title %>
-    </h1>
-    <p>Welcome to
-        <%= title %>
-    </p>
-    <form id="uface">
-        <input type="file" name="files" id="upload">
-        <button type="button" onClick="uploadImg()">submit</button>
-    </form>
-    <div class="outer">
-        <img id="jz" src="/images/jz.png" style="display: none;">
-        <img id="target" src="/images/1.jpg" style="display: none;">
-        <canvas id="canvas" width="384" height="284"></canvas>
+  <%- include('partials/alerts') %>
+
+  <div class="row mb-4">
+    <div class="col-md-3">
+      <div class="card text-white bg-primary mb-3">
+        <div class="card-body">
+          <h5 class="card-title">Total Customers</h5>
+          <p class="card-text display-4"><%= stats.totalCustomers %></p>
+          <small><%= stats.activeCustomers %> active</small>
+        </div>
+      </div>
     </div>
-    <script>
-        function uploadImg() {
-            var formData = new FormData();
-            // $('')[0]表示jq对象变成dom对象
-            formData.append("file", $("#upload")[0].files[0]);
-            console.log($('#upload')[0].files)
-            $.ajax({
-                type: 'POST',
-                url: '/file/uploading',
-                data: formData,
-                processData: false,
-                contentType: false,
-                success: function(res) {
-                    var json = JSON.parse(res);
-                    console.log(json);
-                    createFace(json);
-                    //从后端获取到人脸检测到结果后，调用createFace函数，进行图片合成  
-                }
-            });
-        };
+    <div class="col-md-3">
+      <div class="card text-white bg-success mb-3">
+        <div class="card-body">
+          <h5 class="card-title">Interactions</h5>
+          <p class="card-text display-4"><%= stats.totalInteractions %></p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card text-white bg-warning mb-3">
+        <div class="card-body">
+          <h5 class="card-title">Pending Tasks</h5>
+          <p class="card-text display-4"><%= stats.pendingTasks %></p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card text-white bg-info mb-3">
+        <div class="card-body">
+          <h5 class="card-title">Team Members</h5>
+          <p class="card-text display-4"><%= stats.totalUsers %></p>
+        </div>
+      </div>
+    </div>
+  </div>
 
-        function createFace(json) {
-            var jzimg = $('#jz')[0];
-            console.log(jzimg)
-            var img = $('#target')[0];
-            var canvas = $('#canvas')[0];
-            var ctx = canvas.getContext('2d');
+  <div class="row">
+    <div class="col-md-6">
+      <h3>Recent Interactions</h3>
+      <div class="list-group">
+        <% if (recentInteractions.length > 0) { %>
+          <% recentInteractions.forEach(interaction => { %>
+            <% const customer = customers.find(c => c.id === interaction.customerId) %>
+            <a href="/interactions/<%= interaction.id %>" class="list-group-item list-group-item-action">
+              <div class="d-flex w-100 justify-content-between">
+                <h5 class="mb-1"><%= interaction.type %></h5>
+                <small><%= new Date(interaction.date).toLocaleDateString() %></small>
+              </div>
+              <p class="mb-1"><%= customer ? customer.name : 'Unknown Customer' %></p>
+              <small><%= interaction.notes.substring(0, 100) %>...</small>
+            </a>
+          <% }) %>
+        <% } else { %>
+          <div class="list-group-item">No recent interactions</div>
+        <% } %>
+      </div>
+    </div>
 
-            var sx = json.result[0].location.left,
-                sy = json.result[0].location.top,
-                swidth = json.result[0].location.width,
-                sheight = json.result[0].location.height;
-            ctx.drawImage(img, sx, sy, swidth, sheight, 195, 65, 67, 60);
-            ctx.globalCompositeOperation = 'source-over';
-            ctx.drawImage(jzimg, 0, 0);
+    <div class="col-md-6">
+      <h3>Upcoming Tasks</h3>
+      <div class="list-group">
+        <% if (upcomingTasks.length > 0) { %>
+          <% upcomingTasks.forEach(task => { %>
+            <% const customer = customers.find(c => c.id === task.customerId) %>
+            <a href="/tasks/<%= task.id %>" class="list-group-item list-group-item-action">
+              <div class="d-flex w-100 justify-content-between">
+                <h5 class="mb-1"><%= task.title %></h5>
+                <small>Due: <%= new Date(task.dueDate).toLocaleDateString() %></small>
+              </div>
+              <p class="mb-1"><%= customer ? customer.name : 'Unknown Customer' %></p>
+              <span class="badge bg-<%= task.priority === 'high' ? 'danger' : task.priority === 'medium' ? 'warning' : 'secondary' %>">
+                <%= task.priority %>
+              </span>
+            </a>
+          <% }) %>
+        <% } else { %>
+          <div class="list-group-item">No upcoming tasks</div>
+        <% } %>
+      </div>
+    </div>
+  </div>
+</main>
 
-            //globalCompositeOperation = 'source-over';  这个是用来把抠出来到人脸，合成到军装里到关键设置，可以合成任意到图片，并保留图片到透明信息哦。
-            // 相当于ps里的图层叠加概念
-
-        };
-    </script>
-</body>
-
-</html>
+<%- include('partials/footer') %>

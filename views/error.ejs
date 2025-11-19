@@ -1,3 +1,16 @@
-<h1><%= message %></h1>
-<h2><%= error.status %></h2>
-<pre><%= error.stack %></pre>
+<%- include('partials/header') %>
+
+<main role="main" class="col-md-12 ml-sm-auto px-4">
+  <div class="d-flex justify-content-center align-items-center" style="min-height: 60vh;">
+    <div class="text-center">
+      <h1 class="display-1"><%= error.status || 500 %></h1>
+      <h2><%= message %></h2>
+      <% if (error.stack) { %>
+        <pre class="text-start mt-4"><%= error.stack %></pre>
+      <% } %>
+      <a href="/" class="btn btn-primary mt-3">Go to Dashboard</a>
+    </div>
+  </div>
+</main>
+
+<%- include('partials/footer') %>

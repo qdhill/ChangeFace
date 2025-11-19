@@ -1,0 +1,50 @@
+[
+  {
+    "id": "1",
+    "title": "Send contract renewal proposal",
+    "customerId": "1",
+    "dueDate": "2024-04-01T17:00:00.000Z",
+    "status": "pending",
+    "priority": "high",
+    "assignedTo": "Sales Team",
+    "description": "Prepare and send contract renewal proposal with updated pricing",
+    "createdAt": "2024-03-20T16:00:00.000Z",
+    "updatedAt": "2024-03-20T16:00:00.000Z"
+  },
+  {
+    "id": "2",
+    "title": "Schedule onboarding session",
+    "customerId": "2",
+    "dueDate": "2024-03-25T10:00:00.000Z",
+    "status": "completed",
+    "priority": "medium",
+    "assignedTo": "Customer Success",
+    "description": "Coordinate with client for platform onboarding and training",
+    "createdAt": "2024-03-10T09:00:00.000Z",
+    "updatedAt": "2024-03-18T12:00:00.000Z"
+  },
+  {
+    "id": "3",
+    "title": "Follow up on proposal",
+    "customerId": "3",
+    "dueDate": "2024-03-28T12:00:00.000Z",
+    "status": "pending",
+    "priority": "medium",
+    "assignedTo": "Sales Team",
+    "description": "Check in with prospect regarding proposal sent last week",
+    "createdAt": "2024-03-15T14:00:00.000Z",
+    "updatedAt": "2024-03-15T14:00:00.000Z"
+  },
+  {
+    "id": "4",
+    "title": "Quarterly business review",
+    "customerId": "1",
+    "dueDate": "2024-04-15T14:00:00.000Z",
+    "status": "pending",
+    "priority": "high",
+    "assignedTo": "Account Manager",
+    "description": "Prepare Q1 performance report and schedule QBR meeting",
+    "createdAt": "2024-03-22T10:00:00.000Z",
+    "updatedAt": "2024-03-22T10:00:00.000Z"
+  }
+]

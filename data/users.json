@@ -1,0 +1,42 @@
+[
+  {
+    "id": "1",
+    "name": "John Smith",
+    "email": "john.smith@yhzcrm.com",
+    "role": "admin",
+    "phone": "+1-555-1001",
+    "department": "Management",
+    "createdAt": "2024-01-01T08:00:00.000Z",
+    "updatedAt": "2024-01-01T08:00:00.000Z"
+  },
+  {
+    "id": "2",
+    "name": "Sarah Johnson",
+    "email": "sarah.johnson@yhzcrm.com",
+    "role": "sales",
+    "phone": "+1-555-1002",
+    "department": "Sales",
+    "createdAt": "2024-01-05T08:00:00.000Z",
+    "updatedAt": "2024-01-05T08:00:00.000Z"
+  },
+  {
+    "id": "3",
+    "name": "Michael Chen",
+    "email": "michael.chen@yhzcrm.com",
+    "role": "support",
+    "phone": "+1-555-1003",
+    "department": "Customer Success",
+    "createdAt": "2024-01-10T08:00:00.000Z",
+    "updatedAt": "2024-01-10T08:00:00.000Z"
+  },
+  {
+    "id": "4",
+    "name": "Emily Davis",
+    "email": "emily.davis@yhzcrm.com",
+    "role": "sales",
+    "phone": "+1-555-1004",
+    "department": "Sales",
+    "createdAt": "2024-02-01T08:00:00.000Z",
+    "updatedAt": "2024-02-01T08:00:00.000Z"
+  }
+]

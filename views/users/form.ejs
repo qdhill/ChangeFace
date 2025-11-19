@@ -1,0 +1,55 @@
+<%- include('../partials/header') %>
+<%- include('../partials/sidebar') %>
+
+<main role="main" class="col-md-10 ml-sm-auto px-4">
+  <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+    <h1 class="h2"><%= user ? 'Edit User' : 'New User' %></h1>
+  </div>
+
+  <%- include('../partials/alerts') %>
+
+  <div class="row">
+    <div class="col-md-8">
+      <form action="<%= user ? `/users/${user.id}/edit` : '/users' %>" method="POST">
+        <div class="mb-3">
+          <label for="name" class="form-label">Name *</label>
+          <input type="text" class="form-control" id="name" name="name" value="<%= user ? user.name : '' %>" required>
+        </div>
+
+        <div class="mb-3">
+          <label for="email" class="form-label">Email *</label>
+          <input type="email" class="form-control" id="email" name="email" value="<%= user ? user.email : '' %>" required>
+        </div>
+
+        <div class="mb-3">
+          <label for="role" class="form-label">Role *</label>
+          <select class="form-control" id="role" name="role" required>
+            <option value="user" <%= user && user.role === 'user' ? 'selected' : '' %>>User</option>
+            <option value="sales" <%= user && user.role === 'sales' ? 'selected' : '' %>>Sales</option>
+            <option value="support" <%= user && user.role === 'support' ? 'selected' : '' %>>Support</option>
+            <option value="admin" <%= user && user.role === 'admin' ? 'selected' : '' %>>Admin</option>
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label for="phone" class="form-label">Phone</label>
+          <input type="tel" class="form-control" id="phone" name="phone" value="<%= user ? user.phone : '' %>">
+        </div>
+
+        <div class="mb-3">
+          <label for="department" class="form-label">Department</label>
+          <input type="text" class="form-control" id="department" name="department" value="<%= user ? user.department : '' %>">
+        </div>
+
+        <div class="mb-3">
+          <button type="submit" class="btn btn-primary">
+            <i class="bi bi-check-circle"></i> <%= user ? 'Update' : 'Create' %> User
+          </button>
+          <a href="/users" class="btn btn-secondary">Cancel</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</main>
+
+<%- include('../partials/footer') %>
